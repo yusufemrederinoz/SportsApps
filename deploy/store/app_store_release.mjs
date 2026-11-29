@@ -7,7 +7,7 @@ import { api, APP } from './asc.mjs';
 const ROOT = fileURLToPath(new URL('../..', import.meta.url)).replace(/[\\/]$/, '');
 const DOC = readFileSync(`${ROOT}/docs/magaza-metinleri.md`, 'utf8').replace(/\r\n/g, '\n');
 const [mode = 'plan', VERSION, BUILD, SHOT = '03-duel.png'] = process.argv.slice(2);
-if (!VERSION || !BUILD) throw new Error('usage: node app_store_release.mjs <plan|prepare|verify|submit> <version> <build> [screenshot]');
+if (!VERSION || !BUILD) throw new Error('usage: node app_store_release.mjs <plan|prepare|verify|submit|release> <version> <build> [screenshot]');
 const SECTIONS = {
   tr: '## Türkçe (tr-TR, tr)',
   'en-GB': '## İngilizce (en-US, en-GB)',
@@ -256,4 +256,17 @@ async function submit() {
   console.log('submitted', submission.data.id, after.attributes.appStoreState);
 }
 
-await { plan, prepare, verify, submit }[mode]();
+async function release() {
+  const version = await versionByString(VERSION);
+  if (version?.attributes.appStoreState !== 'PENDING_DEVELOPER_RELEASE') throw new Error(`${VERSION} is ${version?.attributes.appStoreState}`);
+  const request = await api('/v1/appStoreVersionReleaseRequests', {
+    method: 'POST',
+    body: JSON.stringify({
+      data: { type: 'appStoreVersionReleaseRequests', relationships: { appStoreVersion: { data: { type: 'appStoreVersions', id: version.id } } } },
+    }),
+  });
+  const after = await versionByString(VERSION);
+  console.log('released', request.data.id, after.attributes.appStoreState);
+}
+
+await { plan, prepare, verify, submit, release }[mode]();
