@@ -376,6 +376,7 @@ Kararlar `oyun-modlari.md` içindeki "Mod yenileme kararları" bölümünde. Ama
    - API ile 1.2.0 sürümünü aç.
    - Altı dilde "Yenilikler" metnini gir (`magaza-metinleri.md`, "1.2.0 sürüm notu").
    - Açıklamalardaki Kart Düellosu satırı artık sayı içermiyor, Kadro Kur satırı her tura ayrı istatistiği anlatıyor; güncel metni gir.
+   - Türkçe alt başlık ve anahtar kelimeler ile İngilizce (U.K.) anahtar kelimeler değişiyor (`magaza-metinleri.md`, "1.2.0 ile girilecek" blokları). Yayından sonra belgede bugünkü değerlerin yerine bunlar yazılır.
    - iPhone setinde 3. görseli (`03-duel.png`) Türkçe ve İngilizce yenisiyle değiştir. Diğer diller İngilizce görseli kullanır.
    - İnceleme notunu gir, derlemeyi seç, incelemeye gönder.
 3. **Google Play.**

@@ -45,6 +45,21 @@ Google Play Türkiye'de aynı aramaların hiçbirinde ilk 30'da değildik; yaln�
 
 **25 Kasım 2026 ölçümü.** App Store Türkiye'de genel aramaların çoğunda düşüş sürüyor: "futbol quiz" 15'ten 34'e, "futbol xox" 25'ten 42'ye, "futbol bilgi oyunu" 67'den 96'ya, "futbolcu tahmin" 53'ten 95'e, "futbol soruları" 48'den 75'e indi; "futbol bilgi", "futbol bilgi yarışması" ve "futbol bulmaca" yeniden listeden çıktı. Yükselen tek Türkçe arama "futbol düellosu" (27'den 21'e). Metinler 3 Kasım'dan beri değişmedi; düşüş, yeni uygulamaya başlangıçta verilen artışın bitmesiyle ve indirme hızının düşük kalmasıyla uyumlu, ama gösterim ve dönüşüm verisi olmadan kesin değil. Diğer ülkeler: ABD'de "soccer trivia" 135 (ilk kez), Almanya'da "fussball quiz" 119'dan 94'e, İspanya'da "quiz de fútbol" 73'ten 61'e çıktı; İngiltere, Fransa ve İtalya'da yokuz. Değerlendirme Türkiye'de 6 (ortalama 5), 11 Kasım'dan beri artmadı; Almanya'da değerlendirme yok. Google Play Türkiye: "challengegoal" 1, "futbol düellosu" 3 (4'ten), "futbol düello" 10 (6'dan); diğer genel aramalarda ilk 30'da değiliz, sayfa hâlâ "10+ indirme" gösteriyor. "Rematch and reactions" etkinliği 30 Kasım'da bitiyor.
 
+**1.2.0 için anahtar kelime kararı (29 Kasım 2026).** App Store'un arama önerileri (Türkiye mağazası) insanların ne yazdığını gösterdi:
+- "futbol b" yazınca ilk öneri "futbol bilgi oyunu", "futbol bilgi yarışması" beşinci.
+- "futbolcu" yazınca ilk öneri "futbolcu bilme", ardından "futbolcu kariyer oyunu" ve "futbolcu tahmin et".
+- "kadro kur", "kadro kurma" ve "ilk 11 kur" de sık aranıyor.
+
+"futbol bilgi yarışması" aramasının başında TRT Bil Bakalım (86 bin değerlendirme) ve 500–1.900 değerlendirmeli uygulamalar var. 6 değerlendirmeyle orada yer bulmak zor.
+
+Kullanıcının seçtikleri:
+- Türkçe alt başlık "Futbol bilgi oyunu ve XOX" olacak.
+- Türkçe anahtar kelimelere "bilme", "kadro", "kur" ve alt başlıktan taşınan "yarışması" girecek; "online", "arkadaş" ve "grid" çıkacak.
+- İngilizce (U.K.) kayıtta "friends" yerine "kadro" girecek. Türkiye mağazası bu kaydı da tarıyor; "kadro kur" araması Türkçe kayıttaki "kur" ile birleşir.
+- "İlk 11" eklenmedi, çünkü o aramayı yapanlar kadro dizme uygulaması arıyor ve bizim mod 7 kişilik kadro kuruyor.
+
+Değerler yukarıdaki "1.2.0 ile girilecek" bloklarında. App Store'da yalnızca yeni sürümle değişebiliyorlar. Analitik verisi (gösterim ve dönüşüm) için Admin rolünde bir takım anahtarı gerekiyor, bizimki yetmiyor; kullanıcı bunu sonraya bıraktı.
+
 ## Türkçe (tr-TR, tr)
 
 **Google Play adı**
@@ -71,10 +86,22 @@ ChallengeGoal: Futbol Düellosu
 Futbol bilgi yarışması ve XOX
 ```
 
+**App Store alt başlığı (1.2.0 ile girilecek)**
+
+```
+Futbol bilgi oyunu ve XOX
+```
+
 **App Store anahtar kelimeleri**
 
 ```
 quiz,trivia,futbolcu,tahmin,oyunu,bulmaca,bilmece,soruları,düello,kariyer,online,arkadaş,grid
+```
+
+**App Store anahtar kelimeleri (1.2.0 ile girilecek, 98 bayt)**
+
+```
+quiz,trivia,futbolcu,bilme,tahmin,yarışması,kadro,kur,kariyer,düello,bulmaca,bilmece,soruları
 ```
 
 **App Store tanıtım metni**
@@ -220,6 +247,12 @@ Quiz, grid and online duels
 
 ```
 futbol,soccer,footy,tic,tac,toe,xox,guess,player,footballer,career,lineup,daily,puzzle,friends,duel
+```
+
+**App Store anahtar kelimeleri (en-GB, 1.2.0 ile girilecek, 97 bayt)**
+
+```
+futbol,soccer,footy,tic,tac,toe,xox,guess,player,footballer,career,lineup,daily,puzzle,kadro,duel
 ```
 
 **App Store tanıtım metni (en-GB)**
