@@ -241,6 +241,11 @@
         "lead": "Kaçını biliyorsun?",
         "call": "KAÇINI BİLDİN? YORUMA YAZ"
       },
+      "scorers": {
+        "eyebrow": "SÜPER LİG · 24 EYLÜL 2016",
+        "hook": ["GOLLERİ", "KİM ATTI?"],
+        "call": "HEPSİNİ BİLEN VAR MI?"
+      },
       "signature": "FUTBOL BİLGİNİ RAKİBİNE KARŞI DENE"
     },
     "poster": {

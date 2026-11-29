@@ -75,6 +75,10 @@ const CUTS = {
     ['crossover', 22],
     ['signature', 3],
   ],
+  'reel-scorers': [
+    ['scorers', 19],
+    ['signature', 3],
+  ],
   'promo-xox': [
     ['qxox', 12],
     ['finale', 5.1],
@@ -372,6 +376,18 @@ const CROSSOVER = {
         { key: 'karavaev', stints: [['SHA', '2009–2017'], ['FB', '2017']] },
       ],
     },
+  ],
+};
+const SCORERS = {
+  hook: 3,
+  lead: 0.5,
+  step: 2.8,
+  clubs: ['BJK', 'GS'],
+  goals: [
+    { minute: 8, club: 'GS', name: 'Eren Derdiyok' },
+    { minute: 44, club: 'GS', name: 'Bruma' },
+    { minute: 73, club: 'BJK', name: 'Marcelo' },
+    { minute: 78, club: 'BJK', name: 'Cenk Tosun' },
   ],
 };
 const VERDICT = {
@@ -1668,6 +1684,101 @@ function crossover(texts, start) {
     </div>`;
 }
 
+function maskedName(name) {
+  const words = name.toLocaleUpperCase('tr-TR').split(' ');
+  const extra = Math.floor(words[0].length * 0.6);
+  return words.map((word, wordIndex) =>
+    [...word].map((letter, index) => ({ letter, shown: index === 0 || (wordIndex === 0 && index === extra) })),
+  );
+}
+
+function nameTiles(name, classes, from, step, sound) {
+  let count = 0;
+  const words = maskedName(name).map((word) => {
+    const tiles = word.map(({ letter, shown }) => {
+      const shownAt = at(from, count * step);
+      count += 1;
+      if (sound) cue(shownAt, shown ? 'pop' : 'tick', shown ? 0.7 : 0.3, 0.9 + count * 0.03);
+      return `<span class="${shown ? 'shown' : 'hidden'} in pop" style="--t: ${shownAt}">${shown ? letter : ''}</span>`;
+    });
+    return `<div class="name-word">${tiles.join('')}</div>`;
+  });
+  return `<div class="name-tiles ${classes}">${words.join('')}</div>`;
+}
+
+function scorers(texts, start) {
+  const r = texts.reel.scorers;
+  const time = (offset) => at(start, offset);
+  const { hook, lead, step, clubs } = SCORERS;
+  const kickoff = time(hook);
+  const goals = SCORERS.goals.map((goal, index) => ({ ...goal, time: at(kickoff, lead + index * step) }));
+  const call = at(goals[goals.length - 1].time, step);
+  const crestOf = (code) => appCrest(SHIRT_CLUBS[code].crest);
+
+  const digits = (code) => {
+    const times = goals.filter((goal) => goal.club === code).map((goal) => goal.time);
+    const bounds = [start, kickoff, ...times, NEVER];
+    const values = [times.length, 0, ...times.map((_, index) => index + 1)];
+    return values
+      .map(
+        (value, index) =>
+          `<span class="state" style="--start: ${bounds[index]}; --end: ${bounds[index + 1]}"><span class="${index > 1 ? 'in slam' : ''}" style="--t: ${bounds[index]}">${value}</span></span>`,
+      )
+      .join('');
+  };
+  const [home, away] = clubs;
+  const board = `<div class="score-board in pop" style="--t: ${time(1.05)}">
+      <i>${crestOf(home)}</i><b class="display">${home}</b>
+      <strong class="display">${digits(home)}</strong><em class="display">–</em><strong class="display">${digits(away)}</strong>
+      <b class="display">${away}</b><i>${crestOf(away)}</i>
+    </div>`;
+
+  cue(time(0.05), 'whoosh', 0.8);
+  [0.35, 0.7].forEach((offset, index) => cue(time(offset), 'impact', index === 1 ? 1 : 0.6));
+  cue(time(1.05), 'impact', 0.7);
+  goals.forEach((_, index) => cue(time(1.6 + index * 0.15), 'tick', 0.5, 1 + index * 0.08));
+  cue(at(kickoff, 0.05), 'whistle', 0.8);
+  const chips = goals
+    .map((goal, index) => `<span class="in pop" style="--t: ${time(1.6 + index * 0.15)}"><i>${crestOf(goal.club)}</i>${goal.minute}'</span>`)
+    .join('');
+
+  const layers = goals.map((goal, index) => {
+    const until = index + 1 < goals.length ? goals[index + 1].time : call;
+    cue(at(goal.time, -0.1), 'whoosh', 0.6);
+    cue(goal.time, 'impact', 1);
+    cue(at(goal.time, 0.2), 'impact', 0.5);
+    return `<div class="layer state" style="--start: ${goal.time}; --end: ${until}">
+      <p class="goal-minute display in slam" style="--t: ${goal.time}">${goal.minute}'</p>
+      <p class="goal-team display in pop" style="--t: ${at(goal.time, 0.2)}"><i>${crestOf(goal.club)}</i>${SHIRT_CLUBS[goal.club].name}</p>
+      ${nameTiles(goal.name, 'big', at(goal.time, 0.45), 0.05, true)}
+    </div>`;
+  });
+
+  cue(at(call, -0.1), 'whoosh', 0.7);
+  cue(call, 'impact', 0.9);
+  cue(at(call, 0.15), 'whistle', 0.9);
+  const recap = goals
+    .map((goal, index) => {
+      const shown = at(call, 0.45 + index * 0.25);
+      cue(shown, 'tick', 0.45, 1 + index * 0.08);
+      return `<div class="goal-recap-row in rise" style="--t: ${shown}"><b class="display">${goal.minute}'</b><i>${crestOf(goal.club)}</i>${nameTiles(goal.name, 'small', shown, 0, false)}</div>`;
+    })
+    .join('');
+
+  return `<div class="display mark">CHALLENGE<span>GOAL</span></div>
+    ${board}
+    <div class="layer state" style="--start: ${start}; --end: ${kickoff}">
+      <p class="eyebrow centered scorers-eyebrow in rise" style="--t: ${time(0.2)}">${r.eyebrow}</p>
+      ${titleLines(r.hook, start, 'reel-title')}
+      <div class="goal-chips">${chips}</div>
+    </div>
+    ${layers.join('')}
+    <div class="layer state" style="--start: ${call}; --end: ${NEVER}">
+      <div class="display centered q-call scorers-call in slam" style="--t: ${call}" data-fit>${r.call}</div>
+      <div class="goal-recap">${recap}</div>
+    </div>`;
+}
+
 function signature(texts, start) {
   cue(at(start, 0.05), 'whoosh', 0.7);
   cue(at(start, 0.3), 'impact', 0.9);
@@ -1726,6 +1837,7 @@ const SCENES = {
   pick,
   trio: verdict,
   crossover,
+  scorers,
   signature,
 };
 
