@@ -1566,6 +1566,25 @@ Kullanıcı 1.2.0'ın yayımlanmasını istedi.
 - İki mağazada da yayına girince, canlı maç yokken `sh deploy/deploy.sh` ve `sh deploy/deploy.sh data` çalıştırılır. O zamana kadar 1.2.0 eski sunucuyla çalışır ve Kadro Kur asistle oynanır.
 - Yayından sonra `magaza-metinleri.md`'deki "1.2.0 ile girilecek" değerleri güncel alanlara taşınır.
 
+### Derbi videosu: "Golleri kim attı?" (29 Kasım 2026)
+
+Kullanıcı 30 Kasım'daki Beşiktaş-Galatasaray derbisi için yeni bir biçim istedi: iki takım arasındaki gollü bir maçın golcüleri harflerin bir kısmı açık bırakılarak sorulacak, cevap hiç verilmeyecek.
+
+**Maç seçimi.**
+- Türkçe Vikipedi'nin derbi listesinden 1985 sonrası, iki takımın da en az iki gol attığı ve farkın en çok iki olduğu maçlar çıkarıldı.
+- Kullanıcıya dört aday sunuldu: 2016 2-2, 2012 3-3, 1998 3-2 ve 1992 4-3.
+- Hakan Şükür'ün gol attığı maçlar aday yapılmadı. 2012 3-3'te Felipe Melo'nun siyasi tutumu, 1998'de Emre Belözoğlu'nun 2006'da aklandığı ırkçılık suçlaması kullanıcıya söylendi.
+- 2012 3-3 ve 1992 4-3'te Türkçe ve İngilizce listeler gol dakikalarında ayrışıyordu.
+- Kullanıcı 24 Eylül 2016'daki Beşiktaş 2-2 Galatasaray maçını seçti: 8' Eren Derdiyok, 44' Bruma, 73' Marcelo, 78' Cenk Tosun. TFF'nin maç raporu da aynı dakikaları veriyor.
+
+**Seçimler.**
+- Harf ipucu "daha zor": her kelimenin ilk harfi ve bir harf daha.
+- Açılış "Golleri kim attı?", kapanış "Hepsini bilen var mı?".
+- Paylaşım metninde ilk önerilen üç açılış beğenilmedi. İkinci turda "statın ilk derbisi" seçildi. Stat 11 Nisan 2016'da açıldı, bu maç orada oynanan ilk Beşiktaş-Galatasaray derbisiydi.
+- Müzik geçen videolardaki Mixkit parçası.
+
+**Üretim.** `cut=reel-scorers`, 22 saniye. Paylaşım metni `captions/challengegoal-tr-reel-scorers.txt`, metinde "Yarın" yazıyor. Fotoğraf kullanılmadı, kaynak listesi yok.
+
 ## Commit listesi
 
 | Commit | Tarih | İçerik |
