@@ -58,7 +58,7 @@ Kullanıcının seçtikleri:
 - İngilizce (U.K.) kayıtta "friends" yerine "kadro" girecek. Türkiye mağazası bu kaydı da tarıyor; "kadro kur" araması Türkçe kayıttaki "kur" ile birleşir.
 - "İlk 11" eklenmedi, çünkü o aramayı yapanlar kadro dizme uygulaması arıyor ve bizim mod 7 kişilik kadro kuruyor.
 
-Değerler yukarıdaki "1.2.0 ile girilecek" bloklarında. App Store'da yalnızca yeni sürümle değişebiliyorlar. Analitik verisi (gösterim ve dönüşüm) için Admin rolünde bir takım anahtarı gerekiyor, bizimki yetmiyor; kullanıcı bunu sonraya bıraktı.
+Bu değerler 1.2.0 ile 30 Kasım 2026'da App Store'da yayına girdi ve aşağıdaki bloklara işlendi. App Store'da yalnızca yeni sürümle değişebiliyorlar. Analitik verisi (gösterim ve dönüşüm) için Admin rolünde bir takım anahtarı gerekiyor, bizimki yetmiyor; kullanıcı bunu sonraya bıraktı.
 
 ## Türkçe (tr-TR, tr)
 
@@ -83,22 +83,10 @@ ChallengeGoal: Futbol Düellosu
 **App Store alt başlığı**
 
 ```
-Futbol bilgi yarışması ve XOX
-```
-
-**App Store alt başlığı (1.2.0 ile girilecek)**
-
-```
 Futbol bilgi oyunu ve XOX
 ```
 
-**App Store anahtar kelimeleri**
-
-```
-quiz,trivia,futbolcu,tahmin,oyunu,bulmaca,bilmece,soruları,düello,kariyer,online,arkadaş,grid
-```
-
-**App Store anahtar kelimeleri (1.2.0 ile girilecek, 98 bayt)**
+**App Store anahtar kelimeleri (98 bayt)**
 
 ```
 quiz,trivia,futbolcu,bilme,tahmin,yarışması,kadro,kur,kariyer,düello,bulmaca,bilmece,soruları
@@ -243,13 +231,7 @@ ChallengeGoal: Football Trivia
 Quiz, grid and online duels
 ```
 
-**App Store anahtar kelimeleri (en-GB)**
-
-```
-futbol,soccer,footy,tic,tac,toe,xox,guess,player,footballer,career,lineup,daily,puzzle,friends,duel
-```
-
-**App Store anahtar kelimeleri (en-GB, 1.2.0 ile girilecek, 97 bayt)**
+**App Store anahtar kelimeleri (en-GB, 97 bayt)**
 
 ```
 futbol,soccer,footy,tic,tac,toe,xox,guess,player,footballer,career,lineup,daily,puzzle,kadro,duel

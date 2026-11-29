@@ -366,6 +366,7 @@ Kararlar `oyun-modlari.md` içindeki "Mod yenileme kararları" bölümünde. Ama
      - Kart Düellosu mağaza görselleri (Türkçe ve İngilizce, iki mağaza) 5 kartla yeniden üretildi ve teslim klasörüne kondu.
      - **Yayına hazır (14 Kasım 2026).** Kalan adımlar kullanıcının onayına bağlı.
      - **İki mağazaya gönderildi (29 Kasım 2026).** 1-3. adımlar tamam, 4. adım iki mağazadaki yayını bekliyor.
+     - **App Store'da yayında (30 Kasım 2026).** Apple 29 Kasım'da onayladı, 30 Kasım 00.28'de (Türkiye saati) yayına alındı. Google Play'de mağaza sayfası 30 Kasım gecesi hâlâ 1.1.0 gösteriyordu (inceleme sürüyor).
 
 **1.2.0 yayın adımları**
 
@@ -373,11 +374,11 @@ Kararlar `oyun-modlari.md` içindeki "Mod yenileme kararları" bölümünde. Ama
    - Önce yeni sesler emülatörde dinlenir: tribün uğultusunun döngü ek yeri, maç sonunda kısılması, "Tribün sesi" ayarı, ödül sesi, sessiz modda susma.
    - Expo'nun ücretsiz hakkı biterse Android için `python deploy/android_local_build.py <sürüm kodu>` kullanılır.
    - Son Android sürüm kodu 18 (1.2.0).
-2. **App Store.** (İncelemeye gönderildi, 29 Kasım; onaydan sonra elle yayımlanacak. Betik: `deploy/store/app_store_release.mjs`)
+2. **App Store.** (Tamam: 29 Kasım'da onaylandı, 30 Kasım'da `release` adımıyla yayına alındı. Betik: `deploy/store/app_store_release.mjs`)
    - API ile 1.2.0 sürümünü aç.
    - Altı dilde "Yenilikler" metnini gir (`magaza-metinleri.md`, "1.2.0 sürüm notu").
    - Açıklamalardaki Kart Düellosu satırı artık sayı içermiyor, Kadro Kur satırı her tura ayrı istatistiği anlatıyor; güncel metni gir.
-   - Türkçe alt başlık ve anahtar kelimeler ile İngilizce (U.K.) anahtar kelimeler değişiyor (`magaza-metinleri.md`, "1.2.0 ile girilecek" blokları). Yayından sonra belgede bugünkü değerlerin yerine bunlar yazılır.
+   - Türkçe alt başlık ve anahtar kelimeler ile İngilizce (U.K.) anahtar kelimeler değişiyor (`magaza-metinleri.md`). Yeni değerler yayından sonra belgede eskilerinin yerine yazıldı (30 Kasım).
    - iPhone setinde 3. görseli (`03-duel.png`) Türkçe ve İngilizce yenisiyle değiştir. Diğer diller İngilizce görseli kullanır.
    - İnceleme notunu gir, derlemeyi seç, incelemeye gönder.
 3. **Google Play.** (Üretim kanalına gönderildi, 29 Kasım; Google incelemesinden sonra kendiliğinden yayına girer. Betik: `deploy/store/play_release.mjs`)

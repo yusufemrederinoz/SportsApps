@@ -1585,6 +1585,13 @@ Kullanıcı 30 Kasım'daki Beşiktaş-Galatasaray derbisi için yeni bir biçim 
 
 **Üretim.** `cut=reel-scorers`, 22 saniye. Paylaşım metni `captions/challengegoal-tr-reel-scorers.txt`, metinde "Yarın" yazıyor. Fotoğraf kullanılmadı, kaynak listesi yok.
 
+### 1.2.0 App Store'da yayında (30 Kasım 2026)
+
+- **App Store.** Apple incelemeyi 29 Kasım'da bitirdi, sürüm `PENDING_DEVELOPER_RELEASE` durumunda bekliyordu. Kullanıcının onayıyla 30 Kasım 00.28'de (Türkiye saati) yayına alındı; sürüm `READY_FOR_SALE` oldu. Bunun için betiğe `release` adımı eklendi.
+- **Canlı metinler.** Türkçe alt başlık ("Futbol bilgi oyunu ve XOX"), Türkçe ve İngilizce (U.K.) anahtar kelimeler 1.2.0 ile yayına girdi. API'den okunan değerler belgedekilerle aynıydı. `magaza-metinleri.md` içindeki "1.2.0 ile girilecek" blokları eski değerlerin yerine yazıldı.
+- **Google Play.** Üretim kanalında 1.2.0 (18) duruyor. Açık mağaza sayfası hâlâ 1.1.0 ve 31 Ekim güncellemesini gösteriyor, yani sürüm henüz yayında değil. Play inceleme durumunu API'den vermediği için Play Console'dan ya da mağaza sayfasından izlenecek.
+- **Kalan.** Play'de de yayına girdikten birkaç saat sonra, canlı maç yokken sunucu ve veri dağıtımı (`is-plani.md`, 1.2.0 yayın adımları 4).
+
 ## Commit listesi
 
 | Commit | Tarih | İçerik |
