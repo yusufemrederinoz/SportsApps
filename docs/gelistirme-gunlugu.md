@@ -1540,6 +1540,32 @@ Kullanıcı 1.2.0'ı mağazalara göndermek için neyi beklediğimizi sordu.
 - `cut=reel-former` (sahne `crossover`), 25 saniye, müzikli. Paylaşım metni `captions/challengegoal-tr-reel-former.txt`.
 - Yedi Commons fotoğrafının kaynakları paylaşım metninde. Altısı sitenin listesine de eklendi (`credits.json`); site sunucu dağıtımıyla güncellenecek.
 
+### 1.2.0 iki mağazaya gönderildi (29 Kasım 2026)
+
+Kullanıcı 1.2.0'ın yayımlanmasını istedi.
+
+**Android paketi.** `python deploy/android_local_build.py 18` ile yerelde derlendi (`challengegoal-1.2.0-18.aab`, 138 MB). Sürüm adı, sürüm kodu ve paket içeriği gönderimden önce okundu.
+
+**App Store.**
+- 1.2.0 sürümü API ile açıldı, yayın türü elle (`MANUAL`).
+- Yedi dil kaydına açıklama ve sürüm notu girildi. Türkçe ve İngilizce (U.K.) anahtar kelimeler ile Türkçe alt başlık ("Futbol bilgi oyunu ve XOX") 25 Kasım planındaki değerlerle değişti.
+- Her dilde 3. görsel (`03-duel.png`) yenisiyle değişti, sıra korundu.
+- Yapı 14 seçildi. İletişim ve demo hesap bilgileri 1.1.0'dan kopyalandı, inceleme notu `magaza-metinleri.md`'den geldi.
+- İncelemeye gönderildi, durum `WAITING_FOR_REVIEW`.
+
+**Google Play.**
+- Altı dilin açıklaması ve beşer telefon görseli yenilendi.
+- Paket yüklendi. Üretim kanalına "1.2.0 (18)" altı dilin sürüm notlarıyla tam yayın olarak kondu. Düzenleme doğrulanıp gönderildi.
+- Geri okumada üretim kanalı 1.2.0 (18) gösteriyor. Yayına girmesi Google incelemesine bağlı.
+- `play-server@` hesabına gönderim için iki geçici izin verildi: üretime yayınlama ve mağaza girişini yönetme. Gönderimden sonra kullanıcı tarafından geri alınacak.
+
+**Betikler.** Gönderimde kullanılan betikler sürümü ve yapı numarasını argüman olarak alıyor. `deploy/store/` altına kondular, kullanımları `teknik-mimari.md`'de.
+
+**Sırada.**
+- App Store onayından sonra sürüm elle yayımlanır.
+- İki mağazada da yayına girince, canlı maç yokken `sh deploy/deploy.sh` ve `sh deploy/deploy.sh data` çalıştırılır. O zamana kadar 1.2.0 eski sunucuyla çalışır ve Kadro Kur asistle oynanır.
+- Yayından sonra `magaza-metinleri.md`'deki "1.2.0 ile girilecek" değerleri güncel alanlara taşınır.
+
 ## Commit listesi
 
 | Commit | Tarih | İçerik |

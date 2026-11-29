@@ -365,21 +365,22 @@ Kararlar `oyun-modlari.md` içindeki "Mod yenileme kararları" bölümünde. Ama
      - Sürüm 1.2.0 oldu. Sürüm notları ve App Store inceleme notu `magaza-metinleri.md` içinde.
      - Kart Düellosu mağaza görselleri (Türkçe ve İngilizce, iki mağaza) 5 kartla yeniden üretildi ve teslim klasörüne kondu.
      - **Yayına hazır (14 Kasım 2026).** Kalan adımlar kullanıcının onayına bağlı.
+     - **İki mağazaya gönderildi (29 Kasım 2026).** 1-3. adımlar tamam, 4. adım iki mağazadaki yayını bekliyor.
 
 **1.2.0 yayın adımları**
 
-1. **Derleme (kullanıcı onayıyla).** `eas build --platform all --profile production`.
+1. **Derleme (kullanıcı onayıyla).** `eas build --platform all --profile production`. (Tamam: iOS yapı 14, Android sürüm kodu 18 yerelde, 29 Kasım)
    - Önce yeni sesler emülatörde dinlenir: tribün uğultusunun döngü ek yeri, maç sonunda kısılması, "Tribün sesi" ayarı, ödül sesi, sessiz modda susma.
    - Expo'nun ücretsiz hakkı biterse Android için `python deploy/android_local_build.py <sürüm kodu>` kullanılır.
-   - Son Android sürüm kodu 17 (1.1.0).
-2. **App Store.**
+   - Son Android sürüm kodu 18 (1.2.0).
+2. **App Store.** (İncelemeye gönderildi, 29 Kasım; onaydan sonra elle yayımlanacak. Betik: `deploy/store/app_store_release.mjs`)
    - API ile 1.2.0 sürümünü aç.
    - Altı dilde "Yenilikler" metnini gir (`magaza-metinleri.md`, "1.2.0 sürüm notu").
    - Açıklamalardaki Kart Düellosu satırı artık sayı içermiyor, Kadro Kur satırı her tura ayrı istatistiği anlatıyor; güncel metni gir.
    - Türkçe alt başlık ve anahtar kelimeler ile İngilizce (U.K.) anahtar kelimeler değişiyor (`magaza-metinleri.md`, "1.2.0 ile girilecek" blokları). Yayından sonra belgede bugünkü değerlerin yerine bunlar yazılır.
    - iPhone setinde 3. görseli (`03-duel.png`) Türkçe ve İngilizce yenisiyle değiştir. Diğer diller İngilizce görseli kullanır.
    - İnceleme notunu gir, derlemeyi seç, incelemeye gönder.
-3. **Google Play.**
+3. **Google Play.** (Üretim kanalına gönderildi, 29 Kasım; Google incelemesinden sonra kendiliğinden yayına girer. Betik: `deploy/store/play_release.mjs`)
    - AAB'yi yükle.
    - Altı dilde sürüm notunu gir. Notlar 500 karakter sınırının altında.
    - Türkçe ve İngilizce 3. görseli değiştir.
